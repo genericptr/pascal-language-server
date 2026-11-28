@@ -39,6 +39,7 @@ uses
   PasLS.GotoImplementation,
   PasLS.SignatureHelp,
   PasLS.References,
+  PasLS.CallHierarchy,
   PasLS.Rename,
   PasLS.Synchronization,
   PasLS.CodeAction,
@@ -70,6 +71,9 @@ begin
   LSPHandlerManager.RegisterHandler('textDocument/completion', TCompletion);
   LSPHandlerManager.RegisterHandler('textDocument/implementation', TGotoImplementation);
   LSPHandlerManager.RegisterHandler('textDocument/references', TReferencesRequest);
+  LSPHandlerManager.RegisterHandler('textDocument/prepareCallHierarchy', TPrepareCallHierarchy);
+  LSPHandlerManager.RegisterHandler('callHierarchy/incomingCalls', TIncomingCallsRequest);
+  LSPHandlerManager.RegisterHandler('callHierarchy/outgoingCalls', TOutgoingCallsRequest);
   LSPHandlerManager.RegisterHandler('textDocument/rename', TRenameRequest);
   LSPHandlerManager.RegisterHandler('textDocument/prepareRename', TPrepareRenameRequest);
   LSPHandlerManager.RegisterHandler('textDocument/signatureHelp', TSignatureHelpRequest);

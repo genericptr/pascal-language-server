@@ -13,6 +13,11 @@ To see the full list of implemented server capabilities in the current version u
 
   `pasls -h`
 
+In VS Code, use **Show Call Hierarchy** on a routine name to explore incoming
+and outgoing calls. To start from the program itself, place the cursor on its
+main `begin`. Calls are resolved using the current CodeTools configuration;
+taking the address of a routine with `@` is not a call.
+
 ### Extra commands to be executed with **executeCommand**:
 
 * **pasls.completeCode** Complete code at cursor. Takes DocumentUri and

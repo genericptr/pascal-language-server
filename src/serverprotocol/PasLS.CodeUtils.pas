@@ -82,7 +82,8 @@ function JoinString(const A: array of string; const Sep: string): string;
 function ConvertBytesToHumanReadable(bytes: cardinal): ShortString;
 
 { Collect project unit files and optionally pre-load them to prime the CodeToolBoss cache }
-procedure GetProjectUnits(const MainFilename: String; Files: TStrings; PreLoad: Boolean; Transport: TMessageTransport = nil);
+procedure GetProjectUnits(const MainFilename: String; Files: TStrings; PreLoad: Boolean;
+  Transport: TMessageTransport = nil; IncludePrograms: Boolean = false);
 
 implementation
 
@@ -507,9 +508,9 @@ begin
 end;
 
 procedure GetProjectUnits(const MainFilename: String; Files: TStrings; PreLoad: Boolean;
-  Transport: TMessageTransport);
+  Transport: TMessageTransport; IncludePrograms: Boolean);
 var
-  ProjectPath: String;
+  ProjectPath, FileMask: String;
   AllUnitFiles: TStringList;
   UnitFileName: String;
   Code: TCodeBuffer;
@@ -530,7 +531,10 @@ begin
   AllUnitFiles := TStringList.Create;
   try
     DoLog('Collecting units from project path: %s', [ProjectPath]);
-    FindAllFiles(AllUnitFiles, ProjectPath, '*.pas;*.pp;*.p', True);
+    FileMask := '*.pas;*.pp;*.p';
+    if IncludePrograms then
+      FileMask := FileMask + ';*.lpr;*.dpr';
+    FindAllFiles(AllUnitFiles, ProjectPath, FileMask, True);
     DoLog('Found %d unit files in project path', [AllUnitFiles.Count]);
 
     if PreLoad then
