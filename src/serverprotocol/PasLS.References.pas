@@ -93,7 +93,7 @@ begin
   try
     Files.Add(DeclCode.Filename);
     if CompareFilenames(DeclCode.Filename,StartSrcCode.Filename)<>0 then
-      Files.Add(DeclCode.Filename);
+      Files.Add(StartSrcCode.Filename);
 
     // Collect project units and pre-load them to ensure the uses graph has all nodes
     GetProjectUnits(MainFilename, Files, False, Transport);
