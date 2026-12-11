@@ -41,12 +41,13 @@ type
     procedure TearDown; override;
   published
     procedure TestFileAtCursor;
+    procedure TestUnsavedEdit;
   end;
 
 implementation
 
 uses
-  PasLS.AllCommands;
+  CodeCache, CodeToolManager, PasLS.AllCommands;
 
 type
   TQuietTransport = class(TMessageTransport)
@@ -124,6 +125,26 @@ begin
   // only because the request was made from it.
   AssertEquals('Call in the file at the cursor', 1,
     CountIn(References('refmain.lpr', 5, 3), 'refmain.lpr'));
+end;
+
+procedure TTestReferences.TestUnsavedEdit;
+var
+  Code: TCodeBuffer;
+  Saved, Edited: string;
+begin
+  Code := CodeToolBoss.LoadFile(FDir + 'refother.pas', false, false);
+  AssertNotNull('refother.pas loaded', Code);
+  Saved := Code.Source;
+  Edited := StringReplace(Saved, 'Hello;', 'Hello; Hello;', []);
+  try
+    // textDocument/didChange stores the editor text the same way.
+    Code.Source := Edited;
+    AssertEquals('Calls in the unsaved buffer', 2,
+      CountIn(References('refunit.pas', 4, 11), 'refother.pas'));
+    AssertEquals('Unsaved buffer kept', Edited, Code.Source);
+  finally
+    Code.Source := Saved;
+  end;
 end;
 
 initialization

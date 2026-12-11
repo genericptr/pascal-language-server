@@ -101,7 +101,12 @@ begin
     // Step 5: find references in all files
     for i:=0 to Files.Count-1 do begin
       DoLog('Searching "%s"...',[Files[i]]);
-      Code:=CodeToolBoss.LoadFile(Files[i],true,false);
+      // didChange assigns Code.Source, after which LoadFile(..,true,..)
+      // reloads the buffer from disk and drops the unsaved text. Reload only
+      // buffers that were loaded from disk and have changed there since.
+      Code:=CodeToolBoss.FindFile(Files[i]);
+      if (Code=nil) or Code.FileOnDiskHasChanged then
+        Code:=CodeToolBoss.LoadFile(Files[i],true,false);
       if Code=nil then begin
         DoLog('unable to load "%s"',[Files[i]]);
         continue;
