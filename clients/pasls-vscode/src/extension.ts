@@ -31,6 +31,7 @@ import {
 	ServerOptions,
 	NotificationType
 } from 'vscode-languageclient';
+import { CallHierarchyFeature } from 'vscode-languageclient/lib/callHierarchy.proposed';
 import * as fs from 'fs';
 import { 
 	InputRegion ,
@@ -263,6 +264,7 @@ export function activate(context: ExtensionContext) {
 	}
 
 	client = new LanguageClient('pascalLanguageServer', 'Pascal Language Server', serverOptions, clientOptions);
+	client.registerFeature(new CallHierarchyFeature(client));
 	client.start();
 	client.onReady().then(function() {
 		client.onNotification(InactiveRegionNotification,setInactiveRegion);

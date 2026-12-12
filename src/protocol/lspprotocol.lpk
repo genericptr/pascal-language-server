@@ -123,6 +123,10 @@
         <Filename Value="LSP.Rename.pas"/>
         <UnitName Value="LSP.Rename"/>
       </Item>
+      <Item>
+        <Filename Value="LSP.CallHierarchy.pas"/>
+        <UnitName Value="LSP.CallHierarchy"/>
+      </Item>
     </Files>
     <RequiredPkgs>
       <Item>

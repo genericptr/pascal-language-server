@@ -142,6 +142,7 @@ type
     fDefinitionProvider: boolean;
     fDeclarationProvider: boolean;
     fReferencesProvider: boolean;
+    fCallHierarchyProvider: boolean;
     fImplementationProvider: boolean;
     fCodeActionProvider: boolean;
     fDocumentHighlightProvider: boolean;
@@ -171,6 +172,7 @@ type
     property definitionProvider: boolean read fDefinitionProvider write fDefinitionProvider;
     property declarationProvider: boolean read fDeclarationProvider write fDeclarationProvider;
     property referencesProvider: boolean read fReferencesProvider write fReferencesProvider;
+    property callHierarchyProvider: boolean read fCallHierarchyProvider write fCallHierarchyProvider;
     property implementationProvider: boolean read fImplementationProvider write fImplementationProvider;
     property codeActionProvider: boolean read fCodeActionProvider write fCodeActionProvider;
     property documentHighlightProvider: boolean read fDocumentHighlightProvider write fDocumentHighlightProvider;
@@ -438,6 +440,7 @@ begin
     DefinitionProvider:=Src.DefinitionProvider;
     DeclarationProvider:=Src.DeclarationProvider;
     ReferencesProvider:=Src.ReferencesProvider;
+    CallHierarchyProvider:=Src.CallHierarchyProvider;
     ImplementationProvider:=Src.ImplementationProvider;
     CodeActionProvider:=Src.CodeActionProvider;
     DocumentHighlightProvider:=Src.DocumentHighlightProvider;
@@ -461,6 +464,7 @@ begin
     'definitionProvider': Result := 'Go to definition support';
     'declarationProvider': Result := 'Go to declaration support';
     'referencesProvider': Result := 'Find all references support';
+    'callHierarchyProvider': Result := 'Call hierarchy support';
     'implementationProvider': Result := 'Go to implementation support';
     'codeActionProvider': Result := 'Code action support';
     'documentHighlightProvider': Result := 'Document highlight support';

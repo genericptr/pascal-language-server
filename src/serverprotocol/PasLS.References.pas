@@ -40,17 +40,23 @@ Type
     project-wide references for the symbol denoted by the given text document position. }
 
   TReferencesRequest = class(specialize TLSPRequest<TReferenceParams, TLocationItems>)
-    procedure FindReferences(Filename, MainFilename: String; X, Y: Integer; Items: TLocationItems);
     function Process(var Params: TReferenceParams): TLocationItems; override;
   end;
 
+{ Find the references to the identifier at X, Y (1-based) in Filename.
+  The search covers the declaration file and the units in the directory of
+  MainFilename and its subdirectories; IncludePrograms adds the .lpr and
+  .dpr files found there. }
+procedure FindReferences(const Filename, MainFilename: string; X, Y: Integer;
+  Items: TLocationItems; Transport: TMessageTransport; IncludePrograms: Boolean = false);
 
 implementation
 
 uses
   PasLS.Settings, PasLS.Diagnostics, PasLS.CodeUtils;
 
-procedure TReferencesRequest.FindReferences(Filename, MainFilename: String; X, Y: Integer; Items: TLocationItems);
+procedure FindReferences(const Filename, MainFilename: string; X, Y: Integer;
+  Items: TLocationItems; Transport: TMessageTransport; IncludePrograms: Boolean);
 var
   DeclCode, StartSrcCode, Code: TCodeBuffer;
   ListOfPCodeXYPosition: TFPList;
@@ -65,6 +71,12 @@ var
   Completed: boolean;
   UGUnit: TUGUnit;
   Loc: TLocationItem;
+
+  procedure DoLog(const Msg: string; Args: array of const);
+  begin
+    if Assigned(Transport) then
+      Transport.SendDiagnostic(Msg, Args);
+  end;
 
 begin
 
@@ -96,7 +108,7 @@ begin
       Files.Add(DeclCode.Filename);
 
     // Collect project units and pre-load them to ensure the uses graph has all nodes
-    GetProjectUnits(MainFilename, Files, False, Transport);
+    GetProjectUnits(MainFilename, Files, False, Transport, IncludePrograms);
   
     // Step 5: find references in all files
     for i:=0 to Files.Count-1 do begin
@@ -166,9 +178,9 @@ begin with Params do
     // then use this unit as the root for searching, otherwise default to the
     // current text document
     if ServerSettings.&program <> '' then
-      FindReferences(Path, ServerSettings.&program, X + 1, Y + 1, Result)
+      FindReferences(Path, ServerSettings.&program, X + 1, Y + 1, Result, Transport)
     else
-      FindReferences(Path, Path, X + 1, Y + 1, Result);
+      FindReferences(Path, Path, X + 1, Y + 1, Result, Transport);
   end;
 end;
 

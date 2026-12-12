@@ -142,6 +142,10 @@
         <Filename Value="PasLS.Rename.pas"/>
         <UnitName Value="PasLS.Rename"/>
       </Item>
+      <Item>
+        <Filename Value="PasLS.CallHierarchy.pas"/>
+        <UnitName Value="PasLS.CallHierarchy"/>
+      </Item>
     </Files>
     <RequiredPkgs>
       <Item>
