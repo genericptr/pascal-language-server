@@ -76,9 +76,9 @@ jobs:
           echo "Downloading FPC OOTB: $FPC_PACKAGE"
           curl -L -o fpc-ootb.zip "${FPC_BASE_URL}/${FPC_PACKAGE}"
 
-          # Extract to C:\fpc-ootb
+          # Extract to C:\fpc-ootb with 7-Zip; the runner image has no unzip
           mkdir -p /c/fpc-ootb
-          unzip -o fpc-ootb.zip -d /c/fpc-ootb
+          7z x -y -oC:/fpc-ootb fpc-ootb.zip
 
           # FPC OOTB uses fpc-ootb-32.exe or fpc-ootb-64.exe
           if [[ "${{ matrix.target }}" == "i386-win32" ]]; then
