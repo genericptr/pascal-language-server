@@ -55,8 +55,19 @@ jobs:
       - name: Install FPC (macOS)
         if: runner.os == 'macOS'
         run: |
-          brew update
-          brew install fpc
+          if [[ "${{ matrix.target }}" == "x86_64-darwin" ]]; then
+            # Homebrew has no fpc bottle for Intel macOS, and building it from
+            # source fails, so install the official FPC package instead
+            FPC_DMG="${{ runner.temp }}/fpc.dmg"
+            curl -fL -o "$FPC_DMG" "https://downloads.sourceforge.net/project/freepascal/Mac%20OS%20X/3.2.2/fpc-3.2.2.intelarm64-macosx.dmg"
+            hdiutil attach "$FPC_DMG" -nobrowse -mountpoint /Volumes/fpc
+            sudo installer -pkg /Volumes/fpc/fpc-3.2.2-intelarm64-macosx.mpkg -target /
+            hdiutil detach /Volumes/fpc
+          else
+            brew update
+            brew install fpc
+          fi
+          fpc -iV
 
       # Install FPC OOTB on Windows (portable, no installation needed)
       - name: Install FPC (Windows)
