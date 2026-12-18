@@ -243,9 +243,20 @@ end;
 procedure TInitialize.CollectWorkSpacePaths(WorkspaceFolders: TWorkspaceFolderItems; aPaths: TStrings; ExcludeFolders: TStrings);
 var
   Item: TCollectionItem;
+  FolderPath: String;
 begin
   for Item in workspaceFolders do
-    FindPascalSourceDirectories(IncludeTrailingPathDelimiter(UriToPath(TWorkspaceFolder(Item).uri)), aPaths, ExcludeFolders);
+    begin
+      FolderPath := UriToPath(TWorkspaceFolder(Item).uri);
+      { A URI without a path (like file://ws, where ws is the host) gives '',
+        which IncludeTrailingPathDelimiter would make the file system root }
+      if FolderPath = '' then
+        begin
+          DoLog(kFailedPrefix+'Workspace folder '+TWorkspaceFolder(Item).uri+' has no path: not scanned');
+          continue;
+        end;
+      FindPascalSourceDirectories(IncludeTrailingPathDelimiter(FolderPath), aPaths, ExcludeFolders);
+    end;
 end;
 
 procedure TInitialize.ShowConfigStatus(Params: TInitializeParams; CodeToolsOptions: TCodeToolsOptions);
@@ -430,6 +441,8 @@ begin
     // print the root URI so we know which workspace folder is default
     DoLog(kStatusPrefix+'RootURI: '+Params.rootUri);
     DoLog(kStatusPrefix+'ProjectDir: '+CodeToolsOptions.ProjectDir);
+    if (Params.rootUri <> '') and (CodeToolsOptions.ProjectDir = '') then
+      DoLog(kFailedPrefix+'RootURI '+Params.rootUri+' has no path: no project directory');
 
     {
       For more information on CodeTools see:
