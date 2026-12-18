@@ -99,7 +99,7 @@
 				},
 				"pascalLanguageServer.initializationOptions.overloadPolicy": {
 					"type": "number",
-					"scope": "application",
+					"scope": "window",
 					"default": 3,
 					"enum": [
 						1,
@@ -115,13 +115,13 @@
 				},
 				"pascalLanguageServer.initializationOptions.maximumCompletions": {
 					"type": "number",
-					"scope": "application",
+					"scope": "window",
 					"default": 100,
 					"markdownDescription": "Maximum number of completion items to be returned. If the threshold is reached then `CompletionList.isIncomplete = true`"
 				},
 				"pascalLanguageServer.initializationOptions.insertCompletionsAsSnippets": {
 					"type": "boolean",
-					"scope": "application",
+					"scope": "window",
 					"default": true,
 					"description": "Procedure completions with parameters are inserted as snippets"
 				},
@@ -137,7 +137,7 @@
 				},
 				"pascalLanguageServer.initializationOptions.includeWorkspaceFoldersAsIncludePaths": {
 					"type": "boolean",
-					"scope": "application",
+					"scope": "window",
 					"default": true,
 					"description": "Workspaces folders will be added to include paths (i.e. -Fi)"
 				},
@@ -151,19 +151,19 @@
 				},
 				"pascalLanguageServer.initializationOptions.checkSyntax": {
 					"type": "boolean",
-					"scope": "application",
+					"scope": "window",
 					"default": false,
 					"description": "Syntax will be checked when file opens or saves"
 				},
 				"pascalLanguageServer.initializationOptions.checkInactiveRegions": {
 					"type": "boolean",
-					"scope": "application",
+					"scope": "window",
 					"default": true,
 					"description": "Mark inactive regions based on conditional compilation directives"
 				},
 				"pascalLanguageServer.initializationOptions.publishDiagnostics": {
 					"type": "boolean",
-					"scope": "application",
+					"scope": "window",
 					"default": false,
 					"description": "Syntax errors will be published as diagnostics"
 				},
@@ -174,19 +174,19 @@
 				},
 				"pascalLanguageServer.initializationOptions.documentSymbols": {
 					"type": "boolean",
-					"scope": "application",
+					"scope": "window",
 					"default": true,
 					"description": "Enable document symbols"
 				},
 				"pascalLanguageServer.initializationOptions.minimalisticCompletions": {
 					"type": "boolean",
-					"scope": "application",
+					"scope": "window",
 					"default": false,
 					"description": "Completions contain a minimal amount of extra information"
 				},
 				"pascalLanguageServer.initializationOptions.showSyntaxErrors": {
 					"type": "boolean",
-					"scope": "application",
+					"scope": "window",
 					"default": true,
 					"markdownDescription": "Syntax errors as shown in the UI with ‘window/showMessage’"
 				},
