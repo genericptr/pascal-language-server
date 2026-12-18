@@ -452,7 +452,7 @@ begin
 
     GuessCodeToolConfig(Transport, CodeToolsOptions);
     if Assigned(Opt) then
-      Proj := Opt.&program;
+      Proj := ServerSettings.&program;
     if (Proj <> '') and FileExists(Proj) then
       ConfigureSingleProject(Transport, Proj);
 
@@ -479,7 +479,7 @@ begin
 
     // Add the paths in order specified
     if Assigned(Opt) then
-      for Option in Opt.FPCOptions do
+      for Option in ServerSettings.FPCOptions do
         begin
           // Add paths from path switches to workspace paths
           if PathSwitchRegex.Exec(Option) then
